@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More Test · Charging lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='10' fill='%23ffac36'/%3E%3Cpath d='M23 5 9 23h10l-2 14 16-21H22Z' fill='%23132b34'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="frame bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#ffac36"/><path d="M23 5 9 23h10l-2 14 16-21H22Z" fill="#132b34"/></svg>One More Test</div>
+<div class="tools"><button id="learn" data-t="how"></button><div class="language"><button id="en">EN</button><button id="bg">БГ</button></div></div></div></header>
+<main class="frame">
+<section class="intro"><div><div class="kicker" data-t="lab"></div><h1 data-t="title"></h1></div>
+<div class="tools controls"><select id="case" aria-label="Case"></select><button id="reset" class="outline">↺</button><button id="auto"></button></div></section>
+<div id="error" role="alert" hidden></div>
+<div class="grid">
+<section class="bench">
+<div class="benchbar"><b data-t="board"></b><span data-t="load"></span></div>
+<div class="diagram">
+<img src="/bench.svg" alt="" draggable="false">
+<svg viewBox="0 0 740 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<text id="digits" x="416" y="169" text-anchor="end" font-family="monospace" font-size="46" font-weight="bold" letter-spacing="-2" fill="#202c28">––.––</text>
+<g id="leads" fill="none" stroke-linecap="round"></g>
+<g id="tags" text-anchor="middle" fill="#e1ecec" font-family="monospace" font-weight="bold" font-size="16"></g>
+</svg>
+<div id="points"></div>
+</div>
+<div class="hint"><span id="ports"></span><span id="hint"></span><button id="cancel" hidden>×</button></div>
+</section>
+<section class="card decision">
+<div class="agenthead"><span class="symbol" aria-hidden="true">✦</span><strong data-t="agent"></strong><small id="count"></small></div>
+<div id="advice" aria-live="polite">
+<div id="stage" class="kicker"></div>
+<h2 id="target"></h2>
+<p id="why"></p><div id="insight"></div>
+</div>
+<div class="action"><button id="step" class="primary" disabled>…</button><div id="forecast"></div></div>
+</section>
+<section class="card history">
+<div class="row"><h3 data-t="trace"></h3><div class="tools"><button id="undo" data-t="undo"></button><button id="save" data-t="save"></button></div></div>
+<div id="log"></div>
+</section>
+<section class="card possibilities">
+<div class="row"><h3 data-t="poss"></h3><span id="tally"></span></div>
+<div id="list"></div>
+</section>
+</div>
+<footer><span id="source"></span><span data-t="warning"></span></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2 data-t="how"></h2><button id="close" class="outline">×</button></div><div id="instructions"></div><button id="ok" class="primary" data-t="ok"></button></dialog>
+<noscript>Enable JavaScript to run this simulation.</noscript>
+</body></html>

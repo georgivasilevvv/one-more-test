@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "description": "Fictional 12 V training bench. Frequency counts are synthetic, not fleet statistics.",
+  "closed_jobs": {
+    "link": 9,
+    "lead": 6,
+    "strap": 4,
+    "return": 3,
+    "source": 5,
+    "ok": 3
+  },
+  "test_seconds": {
+    "PN": 10, "AC": 15, "AP": 12, "NC": 14, "JP": 19, "AJ": 20, "NE": 20, "EC": 21
+  }
+}
