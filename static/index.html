@@ -2,51 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One More Test · Charging lab</title>
+<title>One More Test 13 · Starting & charging</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='10' fill='%23ffac36'/%3E%3Cpath d='M23 5 9 23h10l-2 14 16-21H22Z' fill='%23132b34'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/v2.css"><link rel="stylesheet" href="/chat.css">
+<script defer src="/forest.js"></script><script defer src="/field.js"></script>
+<script defer src="/app.js"></script><script defer src="/teach.js"></script><script defer src="/language.js"></script><script defer src="/starter.js"></script><script defer src="/evidence.js"></script><script defer src="/diagnose.js"></script>
+<script defer src="/work.js"></script><script defer src="/handbook.js"></script><script defer src="/coach.js"></script><script defer src="/practice.js"></script><script defer src="/ignition.js"></script><script defer src="/chat.js"></script>
 </head>
 <body>
 <header><div class="frame bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#ffac36"/><path d="M23 5 9 23h10l-2 14 16-21H22Z" fill="#132b34"/></svg>One More Test</div>
+<div class="tabs"><button id="chatTab">AI</button><button id="simTab" data-t="simTab"></button><button id="realTab" data-t="realTab"></button></div>
 <div class="tools"><button id="learn" data-t="how"></button><div class="language"><button id="en">EN</button><button id="bg">БГ</button></div></div></div></header>
 <main class="frame">
-<section class="intro"><div><div class="kicker" data-t="lab"></div><h1 data-t="title"></h1></div>
-<div class="tools controls"><select id="case" aria-label="Case"></select><button id="reset" class="outline">↺</button><button id="auto"></button></div></section>
+<section class="intro"><div><div class="kicker" id="eyebrow"></div><h1 id="pageTitle"></h1></div>
+<div class="chatOnly tools" id="chatActions"><button class="outline" id="manualHub"></button><button class="outline" id="sample"></button><button class="outline" id="chatNew"></button><button id="chatSave" class="outline"></button></div>
+<div class="tools controls" id="simTools"><select id="case" aria-label="Case"></select><button id="reset" class="outline">↺</button><button id="auto"></button></div>
+<div class="tools controls" id="fieldTools" hidden><button class="outline" id="example" data-t="example"></button><button id="mismatch" class="outline" data-t="mismatch"></button><button id="erase" data-t="erase"></button></div></section>
+<section id="demoChoices" class="chatOnly" hidden>
+<button type="button" class="demoTile" id="openStarter" aria-haspopup="dialog" aria-controls="starterLab" data-action="starterDemo"><svg class="engineArt" aria-hidden="true" focusable="false" viewBox="488 95 248 209" fill="none"><defs>
+ <pattern id="mstartdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#779197" opacity=".23"/></pattern>
+ <linearGradient id="mstartsteel" x2="0.35" y2="1"><stop stop-color="#f0f3f0"/><stop offset=".35" stop-color="#b2c1c3"/><stop offset="1" stop-color="#5a737f"/></linearGradient>
+ <linearGradient id="mstartbody" x2="0" y2="1"><stop stop-color="#4c636f"/><stop offset="1" stop-color="#263943"/></linearGradient>
+ <linearGradient id="mstartrubber" x2="0.5" y2="1"><stop stop-color="#ffce6f"/><stop offset=".3" stop-color="#ffae37"/><stop offset="1" stop-color="#ed781c"/></linearGradient>
+ <linearGradient id="mstartlcd" x2="0" y2="1"><stop stop-color="#9bac91"/><stop offset=".08" stop-color="#c1d3b5"/><stop offset=".9" stop-color="#d9e3cd"/><stop offset="1" stop-color="#bdccae"/></linearGradient>
+ <g id="mstartvent"><path d="M-9-67Q0-69 9-67L6-45H-6Z" fill="#1d2b32" stroke="#647883" stroke-width="2"/><path d="M-6-62H6M-5-57H5M-4-52H4" stroke="#df8550" stroke-width="3"/><path d="M-4-62H0M-3-57H0M-2-52H0" stroke="#fcb871" stroke-width="2"/></g>
+ <g id="mstartbolt"><circle r="8" fill="#30434b"/><path d="M-6 0 -3-5H3L6 0 3 5H-3Z" fill="url(#mstartsteel)"/><circle r="2" fill="#74838b"/></g>
+</defs><defs>
+<linearGradient id="mstartcan" x2="0" y2="1">
+<stop stop-color="#465c69"/><stop offset=".09" stop-color="#8fa9ac"/><stop offset=".22" stop-color="#c1ccca"/><stop offset=".39" stop-color="#869ba3"/><stop offset=".6" stop-color="#4f6975"/><stop offset=".86" stop-color="#354c58"/><stop offset="1" stop-color="#1b2b35"/>
+</linearGradient>
+<linearGradient id="mstartshaft" x2="0" y2="1"><stop stop-color="#374f57"/><stop offset=".24" stop-color="#9bb6bd"/><stop offset=".54" stop-color="#384e58"/><stop offset="1" stop-color="#192831"/></linearGradient>
+<linearGradient id="mstartbrass" x2="0" y2="1"><stop stop-color="#f8c491"/><stop offset=".26" stop-color="#dd9162"/><stop offset="1" stop-color="#893820"/></linearGradient>
+</defs><!-- Starter in side view. Heavy studs, solenoid, insulated motor strap, flange and pinion. -->
+<rect x="526" y="191" width="169" height="95" rx="25" fill="#0f2028"/>
+<path d="M557 150H629V203H557Z" fill="#59717c" stroke="#0d1e26" stroke-width="6"/>
+<path d="M619 166V192M566 166V192" stroke="#c0cecc" stroke-width="5"/>
+<path d="M518 160H508Q502 160 502 167V217Q502 225 509 225H550" stroke="#10212a" stroke-width="14"/>
+<path d="M522 160H508Q502 160 502 167V217Q502 225 509 225H550" stroke="#b96440" stroke-width="8"/>
+<path d="M510 160H508Q502 160 502 167V217Q502 225 509 225H550" stroke="#f8c891" stroke-width="2"/>
+<rect x="516" y="115" width="53" height="56" rx="13" fill="#182931" stroke="#758b92" stroke-width="2"/>
+<rect x="522" y="121" width="22" height="20" rx="4" fill="url(#mstartbrass)"/>
+<rect x="516" y="147" width="21" height="19" rx="5" fill="url(#mstartbrass)"/>
+<use href="#mstartbolt" x="527" y="157"/>
+<rect x="547" y="113" width="112" height="61" rx="12" fill="url(#mstartcan)" stroke="#21333b" stroke-width="3"/>
+<path d="M557 115V172M642 115V172" stroke="#253c47" stroke-width="4"/><path d="M562 116V170M646 118V168" stroke="#e7eddf" opacity=".6" stroke-width="2"/>
+<path d="M657 123H665L677 155V199L661 207L644 172H657Z" fill="url(#mstartsteel)" stroke="#425b67" stroke-width="3"/>
+<rect x="560" y="134" width="80" height="22" rx="3" fill="#354a55" opacity=".85"/>
+<rect x="648" y="105" width="14" height="30" fill="url(#mstartbrass)"/>
+<rect x="515" y="200" width="47" height="69" rx="16" fill="url(#mstartshaft)" stroke="#121e23" stroke-width="2"/>
+<rect x="526" y="188" width="139" height="94" rx="15" fill="url(#mstartcan)" stroke="#152932" stroke-width="3"/>
+<path d="M541 190V280M636 190V280" stroke="#243842" stroke-width="6"/>
+<path d="M545 190V279M640 190V280" stroke="#cddadb" stroke-width="2"/>
+<path d="M531 197H653M531 270H653" stroke="#2e4653" stroke-width="5"/>
+<path d="M531 196H653M531 269H653" stroke="#d3dfdc" stroke-width="1.5"/>
+<use href="#mstartbolt" x="534" y="197"/><use href="#mstartbolt" x="534" y="270"/>
+<rect x="553" y="215" width="75" height="39" rx="5" stroke="#b0bfc2" fill="#19313c"/>
+<circle cx="590" cy="235" r="14" stroke="#dbe6e7" stroke-width="2"/>
+<path d="M560 235H576M604 235H621" stroke="#dbe6e7" stroke-width="2"/>
+<text x="590" y="241" fill="#e1edee" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16">M</text>
+<path d="M651 189Q673 190 692 211V254L657 283H649Z" fill="url(#mstartcan)" stroke="#283d46" stroke-width="3"/>
+<rect x="648" y="178" width="20" height="117" rx="6" fill="url(#mstartsteel)" stroke="#475f69" stroke-width="2"/>
+<use href="#mstartbolt" x="658" y="188"/><use href="#mstartbolt" x="658" y="284"/>
+<rect x="688" y="220" width="39" height="26" rx="3" fill="url(#mstartcan)" stroke="#1b2c33" stroke-width="2"/>
+<rect x="693" y="211" width="25" height="43" rx="5" fill="url(#mstartshaft)" stroke="#1f323b" stroke-width="2"/>
+<path d="M693 214L716 211M693 222L717 219M693 232L717 229M693 242L717 239M693 251L717 248" stroke="#afc3c4" stroke-width="4"/>
+<path d="M655 275L685 262" stroke="#a8bbc2" stroke-width="12"/>
+</svg><span class="demoCopy"><span class="demoType" id="dStarterType"></span><strong id="dStarterTitle"></strong></span><span class="demoGo"><span id="dStarterLabel"></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10H16M10 4l6 6-6 6"/></svg></span></button>
+<button type="button" class="demoTile" id="openCharge" aria-controls="story"><svg class="engineArt" aria-hidden="true" focusable="false" viewBox="504 104 212 187" fill="none"><defs>
+ <pattern id="mchargedots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#779197" opacity=".23"/></pattern>
+ <linearGradient id="mchargesteel" x2="0.35" y2="1"><stop stop-color="#f0f3f0"/><stop offset=".35" stop-color="#b2c1c3"/><stop offset="1" stop-color="#5a737f"/></linearGradient>
+ <linearGradient id="mchargebody" x2="0" y2="1"><stop stop-color="#4c636f"/><stop offset="1" stop-color="#263943"/></linearGradient>
+ <linearGradient id="mchargerubber" x2="0.5" y2="1"><stop stop-color="#ffce6f"/><stop offset=".3" stop-color="#ffae37"/><stop offset="1" stop-color="#ed781c"/></linearGradient>
+ <linearGradient id="mchargelcd" x2="0" y2="1"><stop stop-color="#9bac91"/><stop offset=".08" stop-color="#c1d3b5"/><stop offset=".9" stop-color="#d9e3cd"/><stop offset="1" stop-color="#bdccae"/></linearGradient>
+ <g id="mchargevent"><path d="M-9-67Q0-69 9-67L6-45H-6Z" fill="#1d2b32" stroke="#647883" stroke-width="2"/><path d="M-6-62H6M-5-57H5M-4-52H4" stroke="#df8550" stroke-width="3"/><path d="M-4-62H0M-3-57H0M-2-52H0" stroke="#fcb871" stroke-width="2"/></g>
+ <g id="mchargebolt"><circle r="8" fill="#30434b"/><path d="M-6 0 -3-5H3L6 0 3 5H-3Z" fill="url(#mchargesteel)"/><circle r="2" fill="#74838b"/></g>
+</defs><!-- Alternator, vents, winding and pulley -->
+<g transform="translate(610 197)">
+<circle cy="6" r="80" fill="#0d191e"/>
+<path d="M-72-16L-92-51Q-94-60-85-62H-38M42 56H86Q96 55 92 44L71 8" fill="url(#mchargesteel)" stroke="#617c85" stroke-width="2"/>
+<use href="#mchargebolt" x="-80" y="-52"/><use href="#mchargebolt" x="80" y="45"/>
+<circle r="77" fill="url(#mchargesteel)" stroke="#a8b8ba" stroke-width="2"/>
+<circle r="71" stroke="#425964" stroke-width="3"/>
+<use href="#mchargevent" transform="rotate(0)"/><use href="#mchargevent" transform="rotate(22.5)"/><use href="#mchargevent" transform="rotate(45)"/><use href="#mchargevent" transform="rotate(67.5)"/><use href="#mchargevent" transform="rotate(90)"/><use href="#mchargevent" transform="rotate(112.5)"/><use href="#mchargevent" transform="rotate(135)"/><use href="#mchargevent" transform="rotate(157.5)"/><use href="#mchargevent" transform="rotate(180)"/><use href="#mchargevent" transform="rotate(202.5)"/><use href="#mchargevent" transform="rotate(225)"/><use href="#mchargevent" transform="rotate(247.5)"/><use href="#mchargevent" transform="rotate(270)"/><use href="#mchargevent" transform="rotate(292.5)"/><use href="#mchargevent" transform="rotate(315)"/><use href="#mchargevent" transform="rotate(337.5)"/>
+<circle r="42" fill="#344852" stroke="#c0cecd" stroke-width="3"/><circle r="36" fill="#16242c" stroke="#728991" stroke-width="3"/>
+<circle r="30" stroke="#425059" stroke-width="4"/><circle r="22" fill="url(#mchargesteel)"/>
+<path d="M-15 0-8-13H8L15 0 8 13H-8Z" fill="#243844" stroke="#4c646d" stroke-width="2"/>
+<use href="#mchargebolt"/>
+</g>
+</svg><span class="demoCopy"><span class="demoType" id="dChargeType"></span><strong id="dChargeTitle"></strong></span><span class="demoGo"><span id="dChargeLabel"></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10H16M10 4l6 6-6 6"/></svg></span></button>
+</section>
+<section id="story" hidden aria-live="polite">
+  <div class="pitch"><span id="storyTag"></span><strong id="storyTitle"></strong><p id="storyText"></p></div>
+  <div class="trail" id="storyTrail"></div>
+  <div id="storyButtons"><button id="storyOther" hidden></button><button id="storyPlay"></button></div>
+</section>
+<div class="chatOnly" id="route" aria-live="polite"></div>
 <div id="error" role="alert" hidden></div>
+<div class="safety" id="safe" hidden><b data-t="safeHead"></b><span data-t="safe"></span></div>
 <div class="grid">
 <section class="bench">
-<div class="benchbar"><b data-t="board"></b><span data-t="load"></span></div>
-<div class="diagram">
+<div class="benchbar"><b id="boardname"></b><span id="benchstate"></span></div>
+<div class="diagram" id="diagram">
 <img src="/bench.svg" alt="" draggable="false">
+<img id="crankAsset" src="/crank.svg" alt="" draggable="false">
 <svg viewBox="0 0 740 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <text id="digits" x="416" y="169" text-anchor="end" font-family="monospace" font-size="46" font-weight="bold" letter-spacing="-2" fill="#202c28">––.––</text>
+<text id="unit" x="436" y="166" fill="#1e302d" font-size="16" text-anchor="middle" font-family="monospace" font-weight="bold">V</text>
+<g id="selector" transform="rotate(-32 370 241)">
+<rect x="357" y="207" width="26" height="68" rx="8" fill="#101d22" stroke="#586b76" stroke-width="2"/>
+<rect x="361" y="208" width="17" height="62" rx="5" fill="#394b56"/><path d="M370 208V222" stroke="#ffc048" stroke-width="5"/></g>
+<g id="tags" text-anchor="middle" fill="#e1ecec" font-family="monospace" font-weight="bold" font-size="15"></g>
+<g id="starterGlow"></g><g id="starterMarks"></g><g id="highlight" fill="none" stroke="#ffca54" stroke-width="4" stroke-linecap="round"></g>
 <g id="leads" fill="none" stroke-linecap="round"></g>
-<g id="tags" text-anchor="middle" fill="#e1ecec" font-family="monospace" font-weight="bold" font-size="16"></g>
 </svg>
-<div id="points"></div>
+<div id="points"></div><div id="starterNodes"></div>
+<button id="dial" aria-label="V / mV"></button>
+<button class="socket" id="redjack" aria-label="Red V"></button><button class="socket" id="blackjack" aria-label="Black COM"></button>
 </div>
-<div class="hint"><span id="ports"></span><span id="hint"></span><button id="cancel" hidden>×</button></div>
+<div id="pathReview" hidden></div>
+<div id="labSettings"><button id="ignition"></button><span id="labModes"><button id="dc">V ⎓</button><button id="ac">V ~</button><button id="ampsMode">A</button></span><button id="capture"></button></div>
+<div id="starterStrip"><div id="startDetail" aria-live="polite"></div><button id="compareStart"></button></div>
+<div id="meterTools"><button id="redbtn" class="probe" draggable="false"></button><button id="swap">⇄</button><button id="blackbtn" class="probe" draggable="false"></button><button id="units">V / mV</button></div>
+<div class="hint"><span id="hint"></span><button id="cancel" hidden>×</button></div>
 </section>
-<section class="card decision">
-<div class="agenthead"><span class="symbol" aria-hidden="true">✦</span><strong data-t="agent"></strong><small id="count"></small></div>
+<section class="chatOnly card" id="conversation">
+<div class="row talkHead"><div class="talkTitle"><span class="pulse" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span><div><h2 id="talkTitle"></h2><span id="talkState"></span></div></div><button id="chatBack"></button></div>
+<div id="scenario"><label id="scenarioHead" for="caseChoice"></label><select id="caseChoice"></select></div>
+<div id="lastReading" hidden></div>
+<div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+<div class="compose">
+<div id="quick"></div>
+<div id="say"><textarea id="words" autocomplete="off" rows="2" maxlength="800" spellcheck="false"></textarea><button type="button" id="send"><svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+<div class="under"><small id="inputNote"></small><button type="button" id="cancelModel" hidden></button><button id="jump"></button></div>
+</div></section>
+<section class="card decision" id="decision">
+<div class="agenthead"><span class="symbol" aria-hidden="true">✦</span><strong id="agentName"></strong><small id="count"></small></div>
 <div id="advice" aria-live="polite">
-<div id="stage" class="kicker"></div>
-<h2 id="target"></h2>
+<div id="stage" class="kicker"></div><h2 id="target"></h2>
+<div id="contacts"></div>
 <p id="why"></p><div id="insight"></div>
 </div>
 <div class="action"><button id="step" class="primary" disabled>…</button><div id="forecast"></div></div>
 </section>
-<section class="card history">
-<div class="row"><h3 data-t="trace"></h3><div class="tools"><button id="undo" data-t="undo"></button><button id="save" data-t="save"></button></div></div>
-<div id="log"></div>
+<section class="card meterlesson" id="meterlesson">
+<div class="row"><h3 data-t="measuring"></h3><span id="lastV"></span></div>
+<div id="chatContacts" class="chatOnly"></div><div id="explain"></div><div id="meterMath"></div>
 </section>
-<section class="card possibilities">
+<section class="chatOnly card" id="evidenceBox"><div class="row"><h3 id="ledgerTitle"></h3><span id="progress"></span></div>
+<div id="caseFacts"></div><div id="meterLog"></div><div id="account"></div></section>
+<section class="card possibilities" id="possibilities">
 <div class="row"><h3 data-t="poss"></h3><span id="tally"></span></div>
-<div id="list"></div>
+<div id="list"></div></section>
+<section id="formCard" class="card" hidden>
+<div class="row"><h3 data-t="yourInput"></h3><small id="realSource"></small></div>
+<div class="formmode"><label><span data-t="system"></span>
+<select id="system"><option value="unknown" data-t="unknown"></option><option value="fixed" data-t="fixed"></option><option value="smart" data-t="smart12"></option><option value="other" data-t="other"></option></select></label>
+<label><span data-t="maxDrop"></span><input id="limit" value="0.20" inputmode="decimal" autocomplete="off"></label></div>
+<label class="stable"><input type="checkbox" id="stable"><span data-t="stable"></span></label>
+<div id="readings"></div>
+<details id="more"><summary data-t="segments"></summary><div id="segments"></div></details>
+<p class="small" data-t="format"></p><div class="tools"><button class="outline" id="fieldSave" data-t="save"></button><button id="reportReview" class="outline" data-t="review"></button></div></section>
+<section id="aiCard" class="card" hidden>
+<div class="row"><h3 data-t="checks"></h3><span class="lock" data-t="localOnly"></span></div>
+<div id="math"></div><div id="ml"></div>
+<details><summary data-t="limits"></summary><p data-t="modelnote"></p><p data-t="refnote"></p></details>
 </section>
+<section class="card history" id="history">
+<div class="row"><h3 data-t="trace"></h3><div class="tools"><button id="undo" data-t="undo"></button><button id="save" data-t="save"></button></div></div><div id="log"></div>
+</section>
+<section class="card loadlab" id="loadlab">
+<div class="row"><h3 data-t="labtitle"></h3><b id="amps"></b></div>
+<div class="loadTracks" id="track"></div>
+<input type="range" min="0" max="60" step="1" value="40" id="ampRange" aria-label="A">
+<div class="scale"><span>0 A</span><span>30 A</span><span>60 A</span></div>
+<p id="ohm"></p></section>
 </div>
-<footer><span id="source"></span><span data-t="warning"></span></footer>
+<aside id="chatSafety" class="chatOnly"></aside>
+<details class="notes"><summary data-t="guide"></summary><div id="guide"></div></details>
+<footer><span id="source"></span><span id="disclaimer"></span></footer>
 </main>
 <dialog id="dialog"><div class="row"><h2 data-t="how"></h2><button id="close" class="outline">×</button></div><div id="instructions"></div><button id="ok" class="primary" data-t="ok"></button></dialog>
-<noscript>Enable JavaScript to run this simulation.</noscript>
+<dialog id="starterLab" aria-labelledby="labHeading">
+<div class="labHead"><div><div class="kicker" id="labKicker"></div><h2 id="labHeading"></h2></div>
+<button type="button" class="outline" id="closeStarter" autofocus></button></div>
+<p id="labPrompt"></p>
+<div class="demoMeter">
+<div class="labTop"><div><button id="labA"></button><button id="labB"></button><button id="labC"></button></div><b id="labPair"></b></div>
+<div class="diagram" id="virtualStarter"><img src="/crank.svg" alt="">
+<svg viewBox="0 0 740 396" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<text id="labDigits" x="416" y="169" text-anchor="end" font-family="monospace" font-size="46" font-weight="bold" letter-spacing="-2" fill="#202c28"></text>
+<text x="436" y="166" fill="#1e302d" font-size="16" text-anchor="middle" font-family="monospace" font-weight="bold">V</text>
+<g transform="rotate(-32 370 241)">
+<rect x="357" y="207" width="26" height="68" rx="8" fill="#101d22" stroke="#586b76" stroke-width="2"/>
+<rect x="361" y="208" width="17" height="62" rx="5" fill="#394b56"/><path d="M370 208V222" stroke="#ffc048" stroke-width="5"/></g>
+<g id="labTrace"></g><g id="labCaption"></g><g id="labWires"></g>
+</svg>
+<div id="labNodes"></div></div>
+<div class="labChoices"><button id="labPickP"></button><button id="labPick30"></button><button id="labPick50"></button><button id="labPickIN"></button><button id="labPickOUT"></button></div>
+</div>
+<p id="labResult" aria-live="polite"></p><small id="labDisclaimer"></small>
+</dialog>
+<noscript>Enable JavaScript to run this workbench.</noscript>
 </body></html>

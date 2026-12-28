@@ -9,15 +9,17 @@
  <g id="bolt"><circle r="8" fill="#30434b"/><path d="M-6 0 -3-5H3L6 0 3 5H-3Z" fill="url(#steel)"/><circle r="2" fill="#74838b"/></g>
 </defs>
 <rect width="740" height="396" fill="url(#dots)"/>
-<!-- The six coloured sockets and wires are rendered separately by the UI. -->
-<path d="M83 146V60H610V129" stroke="#0f1b22" stroke-width="13" stroke-linejoin="round"/>
-<path d="M83 146V60H610V129" stroke="#cd5447" stroke-width="7" stroke-linejoin="round"/>
-<path d="M83 145V59H610V129" stroke="#fc8266" stroke-width="2" stroke-linejoin="round"/>
-<path d="M177 144H208Q218 144 218 154V326Q218 336 207 336H130M218 336H610V266" stroke="#0e1a20" stroke-width="13" stroke-linejoin="round"/>
-<path d="M177 144H208Q218 144 218 154V326Q218 336 207 336H130M208 336H610V266" stroke="#899da6" stroke-width="7" stroke-linejoin="round"/>
-<path d="M177 143H208Q217 143 217 154V326Q217 335 207 335H130M208 335H609V266" stroke="#c1cdd1" stroke-width="2" stroke-linejoin="round"/>
-<g fill="#20333c" stroke="#839395" stroke-width="2"><rect x="348" y="46" width="44" height="28" rx="6"/><rect x="348" y="322" width="44" height="28" rx="6"/></g>
-<g stroke="#c3d0d5" stroke-width="3" stroke-linecap="round"><path d="M370 349V358M353 358H387M360 364H380M367 370H373"/></g>
+<path d="M83 133V62Q83 43 102 43H591Q610 43 610 62V124" stroke="#0b1a21" stroke-width="14" stroke-linejoin="round"/>
+<path d="M83 133V62Q83 43 102 43H591Q610 43 610 62V124" stroke="#bc4633" stroke-width="8" stroke-linejoin="round"/>
+<path d="M83 133V62Q83 43 102 43H591Q610 43 610 62V124" stroke="#ed806b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M177 133 H210 Q230 133 230 153 V331 Q230 353 252 353 H665 Q685 353 685 333 V240" stroke="#0b1a21" stroke-width="14" stroke-linejoin="round"/>
+<path d="M177 133 H210 Q230 133 230 153 V331 Q230 353 252 353 H665 Q685 353 685 333 V240" stroke="#687d89" stroke-width="8" stroke-linejoin="round"/>
+<path d="M177 133 H210 Q230 133 230 153 V331 Q230 353 252 353 H665 Q685 353 685 333 V240" stroke="#a3b8c2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="342" y="29" width="56" height="28" rx="8" fill="#26353d" stroke="#92a5a9" stroke-width="2"/>
+<path d="M370 356V376M351 376H389M357 383H383M364 390H376" stroke="#baced5" stroke-width="3"/>
+<path d="M318 343H422V363H318Z" fill="#445763" stroke="#8699a4" stroke-width="2"/>
+<use href="#bolt" x="331" y="353"/><use href="#bolt" x="409" y="353"/>
+<rect x="597" y="101" width="26" height="30" rx="4" fill="#eb5a38"/>
 <!-- Battery, polarity caps and the moulded case -->
 <rect x="45" y="159" width="164" height="112" rx="10" fill="#0d181e"/>
 <rect x="48" y="155" width="158" height="108" rx="7" fill="url(#body)" stroke="#81919a" stroke-width="2"/>
@@ -51,17 +53,17 @@
 <path d="M268 141H259M268 150H259M268 159H259M472 141H481M472 150H481M472 159H481M268 253H259M268 262H259M472 253H481M472 262H481" stroke="#ae5a18" stroke-width="4"/>
 <rect x="271" y="95" width="198" height="200" rx="12" fill="#27353d" stroke="#1b272d" stroke-width="2"/>
 <rect x="282" y="106" width="176" height="77" rx="6" fill="url(#lcd)" stroke="#0f191e" stroke-width="4"/>
-<g font-family="monospace" font-size="11" font-weight="bold" fill="#263832"><text x="294" y="124">DC</text><text x="416" y="124">AUTO</text><text x="427" y="167" font-size="18">V</text></g>
+<g font-family="monospace" font-size="11" font-weight="bold" fill="#263832"><text x="294" y="124">DC</text><text x="416" y="124">AUTO</text></g>
 <path d="M314 117H330M314 122H330" stroke="#263832" stroke-width="1.5" stroke-dasharray="16 0 4 2"/>
 <circle cx="370" cy="241" r="45" fill="#18262d" stroke="#98adb1" stroke-width="4" stroke-dasharray="1 9"/>
 <circle cx="370" cy="241" r="35" fill="url(#body)" stroke="#0e191f" stroke-width="4"/>
 <circle cx="370" cy="241" r="29" stroke="#18242c" stroke-width="4" stroke-dasharray="2 5"/>
-<g transform="rotate(-32 370 241)">
+<g opacity="0" transform="rotate(-32 370 241)">
 <rect x="357" y="207" width="26" height="68" rx="8" fill="#101d22" stroke="#586b76" stroke-width="2"/>
 <rect x="361" y="208" width="17" height="62" rx="5" fill="#394b56"/><path d="M370 208V222" stroke="#ffc048" stroke-width="5"/>
 </g>
 <g fill="#e4edeb" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">
-<text x="326" y="205" fill="#ffc34e">V⎓</text><text x="411" y="205">Ω</text>
+<text x="326" y="205" fill="#ffc34e">V⎓</text><text x="411" y="205">mV</text>
 <text x="298" y="251" fill="#ff9d86">V</text><text x="442" y="251">COM</text>
 </g>
 <circle cx="298" cy="272" r="13" fill="#17242a" stroke="#fc795f" stroke-width="4"/>

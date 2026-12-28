@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-let lang = 'en', current, activeCase = 0, tests = [], red = '', running = false, busy = false, timer;
+let lang = location.hash==='#bg'?'bg':'en', current, activeCase = 0, tests = [], running = false, busy = false, timer;
 const i18n = {
   lab:['12 V lab   /   charging system','12 V стенд   /   зарядна система'],
   title:['Where did the volts go?','Къде се губи напрежението?'],
@@ -8,7 +8,7 @@ const i18n = {
   load:['Running · under load','Двигател под товар'],agent:['Diagnostic agent','Диагностичен агент'],
   trace:['Test log','Измервания'],save:['↓ Report','↓ Отчет'],undo:['↶ Undo','↶ Назад'],poss:['Possible causes','Възможни причини'],
   warning:['Simulated readings only. Follow the manufacturer’s procedure on real equipment.','Симулация. При работа с реална машина следвай указанията на производителя.'],
-  ok:['Back to the bench','Към стенда'], auto:['▶  Run agent','▶  Автоматично'],pause:['Ⅱ  Pause','Ⅱ  Пауза'],
+  ok:['Back to the bench','Към стенда'], auto:['▶︎  Run agent','▶︎ Автоматично'],pause:['Ⅱ  Pause','Ⅱ  Пауза'],
   sample:['Local sample','Локален пример'], live:['GitHub connector · synced','GitHub · синхронизиран'],
   fallback:['Connector unavailable · sample','Липсва връзка · локален пример'], cached:['GitHub · cached data','GitHub · запазени данни'],
   case:['Case','Казус'], reset:['Restart case','Започни отначало'], read:['Measure','Измери'],
@@ -45,7 +45,7 @@ const i18n = {
 };
 const labels = ['lead','link','strap','return','source','ok'];
 const sections = {lead:'AJ',link:'JP',strap:'EC',return:'NE',source:'AC',ok:'PN'};
-const coords = {P:[130,60],J:[370,60],A:[610,60],N:[130,336],E:[370,336],C:[610,336]};
+const coords={P:[83,133],N:[177,133],J:[370,43],A:[610,108],E:[370,353],C:[685,242]};
 const t = k => i18n[k][lang === 'bg' ? 1 : 0];
 const local = (en,bg) => lang === 'bg' ? bg : en;
 const pair = k => k.split('').join(' → ');
@@ -63,63 +63,6 @@ function el(tag,css,txt){
 function svg(tag,attrs){
   const n = document.createElementNS('http://www.w3.org/2000/svg',tag);
   Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;
-}
-function wire(point,left){
-  const [x,y] = coords[point], start = left ? 298 : 442;
-  const edge = x<370 ? 235 : x>370 ? 505 : (left ? 236 : 504);
-  const mid = start === 298 ? 293 : 447;
-  const path = y>200 ? 'M'+start+' 273 C'+start+' 395 '+x+' 394 '+x+' '+y :
-    'M'+start+' 273 C'+mid+' 347 '+edge+' 326 '+edge+' 256 S'+edge+' 92 '+edge+' 91 Q'+edge+' 60 '+x+' '+y;
-  const g = $('leads');
-  for(const [color,w] of [['#09121988',10],[left?'#fc5340':'#101619',7],[left?'#ff8b67':'#465257',1.8]])
-    g.append(svg('path',{d:path,stroke:color,'stroke-width':w}));
-  g.append(svg('circle',{cx:start,cy:272,r:6,fill:left?'#fa5037':'#060a0e'}));
-}
-function setupBoard(){
-  $('tags').replaceChildren();$('points').replaceChildren();
-  for(const [k,[x,y]] of Object.entries(coords)){
-    const label=svg('text',{x:x===370&&y>300?x+51:x,y:y<200?25:382});
-    label.textContent=t(k);$('tags').append(label);
-    const button=el('button','node',k);button.id='n'+k;
-    button.style.left=x/7.4+'%';button.style.top=y/3.96+'%';
-    button.title=k+' · '+t(k);button.setAttribute('aria-label',button.title);
-    button.onclick=()=>probe(k);$('points').append(button);
-  }
-}
-function drawBench(d){
-  const [contacts,val] = d.verified?d.after[0]:d.log.at(-1), active = red || contacts;
-  $('leads').replaceChildren();if(!red)wire(active[1],false);wire(active[0],true);
-  $('digits').textContent=red ? '––.––' : fmt(val);
-  $('digits').setAttribute('font-size',$('digits').textContent.length>5?'38':'46');
-  $('ports').textContent=red ? red+' → ?' : pair(contacts);
-  $('hint').textContent=t(red?'black':d.verified?'done':d.next?'node':'manual');
-  $('cancel').hidden=!red;
-  Object.keys(coords).forEach(k=>{
-    const ready=!red && d.next?.includes(k);
-    const n=$('n'+k); n.className='node'+(ready?' ready':'')+
-      (k===active[0]?' red':k===active[1]?' black':'');
-    n.disabled=d.verified||running||busy;
-  });
-}
-function populate(){
-  document.documentElement.lang=lang;
-  document.querySelectorAll('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
-  ['en','bg'].forEach(k => $(k).setAttribute('aria-pressed',String(lang===k)));
-  for(const key of ['case','reset','learn','cancel','close']){
-    $(key).title=key==='close'?t('ok'):key==='learn'?t('how'):t(key);
-    $(key).setAttribute('aria-label',$(key).title);
-  }
-  $('case').replaceChildren();
-  for(let i=0;i<6;i++)$('case').add(new Option(t('case')+' 0'+(i+1),i));
-  $('case').value=activeCase;
-  $('instructions').replaceChildren(...[
-    local('A charging complaint arrives at the workshop. Can you isolate it before buying an alternator? Each case starts with battery voltage under load.','В сервиза пристига машина с оплакване за зареждането. Можеш ли да откриеш причината, преди да купиш алтернатор? Всеки казус започва с напрежение на акумулатора под товар.'),
-    local('Run the agent, take one suggested measurement, or choose any two letters on the circuit. The first is red, the second is black. Reverse them to reverse the sign.','Пусни агента, измери предложената двойка или избери две букви. Първата е за червената сонда, втората за черната. Размени ги, за да обърнеш знака.'),
-    local('The planner sees the readings, never the hidden case. It compares all remaining test sequences using fictional repair counts and test times. The orange rings mark its next choice.','Агентът вижда показанията. Скритата повреда е известна само на симулатора. По примерни честоти на повредите и времена за тестовете той търси най-краткия път средно. Оранжевите пръстени показват избора му.'),
-    local('On a configured Sprite the GitHub connector reads fieldbook/repairs.json. Change those weights in the repository to change the plan. A local sample keeps the simulator usable offline.','При настроен Sprite връзката с GitHub чете fieldbook/repairs.json. Промяна на числата в хранилището може да промени плана. Офлайн има локални примерни данни.'),
-    local('The bench assumes a single fault or a healthy system. Bands and test times belong only to this model. The repair button restores the simulated circuit.','Стендът допуска една повреда или изправна система. Границите и времената важат само за модела. Бутонът за ремонт възстановява симулираната верига.')
-  ].map(str=>el('p','',str)));
-  setupBoard();if(current)render();
 }
 function row(p,v,i,note){
   const r=el('div','reading'+(note?' after':''));
@@ -146,91 +89,3 @@ function evidence(path,log){
   }
   return '';
 }
-function render(){
-  const d=current, k=d.next, h=d.candidates[0], done=d.verified, num=d.candidates.length, atLimit=tests.length>=24;
-  drawBench(d);
-  $('auto').textContent=t(running?'pause':'auto');$('auto').disabled=done||(!running&&(busy||atLimit&&!!k));
-  $('case').disabled=busy;$('reset').disabled=busy;$('undo').disabled=busy||(!tests.length&&!done&&!red);
-  $('count').textContent=local('Case ','Казус ')+'0'+(activeCase+1);
-  $('stage').textContent=t(done?'verified':k?'next':h==='ok'?'good':'found');
-  $('target').textContent=k?t(k)+' · '+pair(k):done?volt(d.log[0][1])+' → '+volt(d.after[0][1]):nameOf(h)+' · '+pair(sections[h]);
-  $('why').textContent=k?t(k+'why'):done?(h==='ok'?t('okText'):local('The simulated circuit is restored. The battery voltage now rises under load. See the four control readings in the log.','Виртуалната верига е възстановена. Напрежението на акумулатора вече се повишава под товар. Виж четирите контролни показания.')):t(h+'Text');
-  const box=$('insight');box.replaceChildren();
-  if(k){
-    for(const o of d.outcomes){
-      const b=el('div','branch');b.append(el('b','',range(o.band)),el('span','',local('→ '+o.count+(o.count===1?' cause':' causes'),'→ '+o.count+(o.count===1?' причина':' причини'))));
-      box.append(b);
-    }
-  }else if(done){
-    box.textContent=local('Positive drop ','Пад по плюса ')+volt(d.after[2][1])+local(' · Ground drop ',' · Пад по масата ')+volt(d.after[3][1]);
-  }else{
-    const proof=evidence(sections[h],d.log);
-    if(proof)box.append(el('div','proof',proof));
-    box.append(el('b','',t('buy')+' · '),document.createTextNode(t(h==='ok'?'intact':h==='source'?'more':'wait')));
-  }
-  $('step').textContent=done?t('again'):k?t('read')+' '+pair(k)+'   ·   '+seconds(d.costs[k]):t(h==='ok'?'check':'verify');
-  $('step').classList.toggle('good',!k);
-  $('step').disabled=busy||running||!!k&&atLimit;
-  $('forecast').textContent=k&&atLimit?t('limit'):t('simulation')+' '+seconds(d.elapsed)+(k?' · '+seconds(d.seconds)+' '+t('remaining'):' · '+tests.length+local(tests.length===1?' extra test':' extra tests',tests.length===1?' нов тест':' нови теста'));
-  $('log').replaceChildren(...d.log.map(([p,v],i)=>row(p,v,i+1)));
-  if(done)$('log').append(...d.after.map(([p,v])=>row(p,v,0,t(h==='ok'?'confirm':'after'))));
-  $('tally').textContent=num+' / 6';
-  $('list').replaceChildren(...labels.map(code=>{
-    const f=el('div','fault'+(!d.candidates.includes(code)?' out':num===1?' found':''));
-    f.append(el('b','',sections[code]),el('span','',nameOf(code)));
-    return f;
-  }));
-  $('source').textContent=t(d.book.source)+' · '+d.book.jobs+' '+t('record')+(d.book.revision?' · '+d.book.revision:'');
-  $('source').className=d.book.source;
-}
-function stop(){running=false;clearTimeout(timer)}
-async function update(nextTests,verify=false,nextCase=activeCase){
-  if(busy)return;
-  busy=true;red='';$('error').hidden=true;
-  if(current)render();
-  try{
-    const response=await fetch('/api/trace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case:nextCase,tests:nextTests,verify})});
-    if(!response.ok)throw Error();
-    const d=await response.json();current=d;activeCase=nextCase;tests=nextTests;$('case').value=activeCase;
-    if(d.verified||tests.length>=24)stop();
-  }catch{
-    stop();$('error').textContent=t('error');$('error').hidden=false;
-  }finally{busy=false;if(current)render()}
-  if(running)timer=setTimeout(advance,current.next?2400:3300);
-}
-function advance(){
-  if(!current||busy)return;
-  if(current.verified){stop();update([],false,(activeCase+1)%6)}
-  else if(current.next)update([...tests,current.next]);
-  else update(tests,true);
-}
-function probe(k){
-  if(!current||running||busy||current.verified)return;
-  if(!red){red=k;render();return}
-  if(red===k){red='';render();return}
-  if(tests.length>=24){$('error').textContent=t('limit');$('error').hidden=false;red='';render();return}
-  update([...tests,red+k]);
-}
-$('case').onchange=e=>{stop();update([],false,Number(e.target.value))};
-$('auto').onclick=()=>{
-  if(!current)return;
-  if(running)stop();else{running=true;red='';timer=setTimeout(advance,850)}
-  render();
-};
-$('step').onclick=advance;
-$('undo').onclick=()=>{stop();if(!current)return;if(red){red='';render()}else update(current.verified?tests:tests.slice(0,-1))};
-$('reset').onclick=()=>{stop();update([])};
-$('cancel').onclick=()=>{red='';render()};
-$('learn').onclick=()=>{stop();if(current)render();$('dialog').showModal()};
-$('close').onclick=$('ok').onclick=()=>$('dialog').close();
-$('en').onclick=$('bg').onclick=e=>{lang=e.target.id;populate()};
-$('save').onclick=()=>{
-  if(!current)return;
-  const report=['One More Test · '+$('count').textContent,t('warning'),$('source').textContent,'',
-    ...Array.from($('log').children,r=>[...r.children].map(c=>c.textContent).join('   ')),'',
-    ...(current.verified?[t(current.candidates[0]+'Text'),evidence(sections[current.candidates[0]],current.log)]:[]),
-    ...['stage','target','why','insight','forecast'].map(k=>$(k).innerText)];
-  const a=el('a','');a.href=URL.createObjectURL(new Blob([report.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
-  a.download='one-more-test-0'+(activeCase+1)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-};
-populate();update([]);

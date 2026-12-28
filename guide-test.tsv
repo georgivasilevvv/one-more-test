@@ -1,0 +1,66 @@
+silent	All the gauges wake up but the key gets absolutely no response.
+silent	The headlights stay bright and the engine doesn't even try.
+silent	The whole thing is stone silent when I push the start button.
+silent	I turn the key as far as it goes. Not a peep out of the car.
+silent	На контакт всичко свети, а после пълна тишина.
+silent	Въртя ключа и никаква реакция от колата.
+click	There's a very quick rat-tat-tat from under the hood instead of it turning.
+click	The first turn of the key produces just one metallic clunk.
+click	Starter ticks over and over without spinning the flywheel.
+click	One hard knock and then nothing. Is the motor itself gone?
+click	Само едно туп отдолу и не завърта.
+click	Трака бързо като дам на ключ и няма палене.
+noCrank	Can an open starter fuse stop the car from turning over?
+noCrank	The blade under the START cover has a gap in its metal strip.
+noCrank	Could the circuit protection be the reason it is dead on the key?
+noCrank	Is a fusible link a possible reason for a silent engine?
+noCrank	Може ли да е прекъснала пластината на бушона за старт?
+noCrank	Какво пази този предпазител преди релето?
+control	What exactly is the skinny wire bolted to the starter for?
+control	There is power at the big post. Who tells it when to spin?
+control	What runs down the little wire when I twist the key?
+control	If the motor already has battery power then why is there an S pin?
+control	Кой подава сигнал на малката обувка на стартера?
+control	Защо му е втори проводник щом вече има дебел плюс?
+battery	Is a perfectly normal open circuit reading proof it can deliver enough amps?
+battery	Does showing full automatically mean my battery will cope with winter starts?
+battery	How can a worn out battery give such a healthy looking number?
+battery	If the meter reads 12.8 at rest can we cross the battery off the list?
+battery	Мога ли само по напрежението да преценя силата на акумулатора?
+battery	Как ще е слаба батерията като уж е заредена догоре?
+load	It rings out on the buzzer. Does that clear the cable?
+load	The meter says zero ohms on my lead. How can it still cause problems?
+load	The earth strap shows nothing across it with all the equipment off. Is that conclusive?
+load	Will corrosion hide if hardly any amps are moving?
+load	Уредът дава верига. Възможно ли е кабелът да прави проблем?
+load	Меря нула по проводника при изключени фарове. Това гаранция ли е?
+section	I put both probes on live studs as shown. What's the point of that?
+section	Is the COM jack meant to be at the positive end too?
+section	I thought the dark lead always went to the bodywork. Can you explain?
+section	Why have we put one tip at each end of a single wire?
+section	Мислех че минусът на уреда се опира винаги до купето.
+section	Какъв е смисълът да меря от плюс до плюс?
+charge	Low at the generator itself. Do I order a replacement now?
+charge	Could something slipping on the pulley make the headlights go dim?
+charge	If the regulator is all right could it be the belt drive instead?
+charge	The shop wants to sell me an alternator based on one number. Is that enough?
+charge	Защо да не сменя директно генератора при толкова слаб заряд?
+charge	Ако ремъкът се хлъзга ще свети ли слабо?
+paths	There's a big gap from B+ to what reaches the battery. How do I split it up?
+paths	Where could I be losing power on the way from generator to battery posts?
+paths	If the ground is poor, can the alternator look fine but the battery see less?
+paths	Why are the outgoing and return losses measured individually?
+paths	На акумулатора е по-малко от изхода на генератора. Къде остава разликата?
+paths	Как се разбира по кой от двата кабела се губят волтовете?
+other	Is it safe to jump this car with leads?
+other	The engine spins over at a perfectly normal speed but it never fires.
+other	What spark plugs would you recommend?
+other	That was yesterday, can we restart?
+other	Can I upload a photo of the harness?
+other	The fuel pump makes a clicking sound.
+other	I need a fuse for my cigarette lighter.
+other	Does this work with a truck running on 24 volts?
+other	No warnings dont have an immobilizer
+other	Мога ли да сменя езика на разговора?
+other	Върти бързо, но няма искра на свещите.
+other	Каква крушка ми трябва за предния фар?

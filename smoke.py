@@ -18,15 +18,22 @@ def check(base, live=False):
             return response.read()
     for attempt in range(10):
         try:
-            if json.loads(get('/healthz')).get('app')=='One More Test':
+            status=json.loads(get('/healthz'))
+            if status.get('app')=='One More Test' and status.get('version')==13:
                 break
         except (OSError,ValueError):
             pass
         time.sleep(1)
     else:
         raise SystemExit('Service unavailable or sign-in required.')
-    if b'One More Test' not in get('/') or b'function render()' not in get('/app.js'):
+    if b'One More Test' not in get('/') or b'function render()' not in get('/work.js'):
         raise SystemExit('The UI is missing.')
+    for path,marker in [('/app.js',b'function evidence('),('/forest.js',b'OMT_FOREST'),
+                        ('/field.js',b'function infer('),('/v2.css',b'.tabs'),
+                        ('/chat.js',b'const Chat'),('/starter.js',b'const Starting'),('/handbook.js',b'const TechShelf'),('/practice.js',b'const Practice'),('/coach.js',b'const Coach'),('/language.js',b'const Symptom'),
+                        ('/evidence.js',b'const Evidence'),('/diagnose.js',b'const Diagnosis'),('/chat.css',b'#conversation'),
+                        ('/teach.js',b'normalML'),('/bench.svg',b'<svg'),('/crank.svg',b'<svg'),('/ignition.js',b'const StarterBoard')]:
+        if marker not in get(path): raise SystemExit('Missing asset '+path)
     book=json.loads(get('/api/status'))
     print('Fieldbook:',json.dumps(book),flush=True)
     for case in range(6):
@@ -41,7 +48,7 @@ def check(base, live=False):
             tests.append(state['next'])
         else:
             raise SystemExit('Plan failed to converge.')
-    print('HTTP, UI assets and all 6 cases OK.',flush=True)
+    print('One More Test v13, chat scripts, circuit model, UI assets and all 6 cases OK.',flush=True)
     if live and (book.get('source')!='live' or not book.get('revision')):
         raise SystemExit('No verified connector read. Keep private. Check connector permissions, name and repository.')
 

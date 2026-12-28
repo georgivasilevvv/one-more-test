@@ -1,0 +1,172 @@
+silent	The leads look fine but I get silence when I turn the key.
+silent	I twist the key and absolutely nothing happens.
+silent	Not a sound from under the hood and it won't turn over.
+silent	My dash lights come up but the starter is completely silent.
+silent	The motor makes no noise at all when I ask it to crank.
+silent	No attempt to turn, no tick, no movement.
+silent	Pushing Start does nothing despite all the lamps working.
+silent	No whir or clack and the car stays dead on the key.
+silent	It won't even try to crank. Where can the request get lost?
+silent	Do I need a new starter if nothing happens at the key?
+silent	There is no reaction at all when trying to fire up.
+silent	Won't start, not even a sound.
+silent	При завъртане на ключа няма никакъв звук.
+silent	Таблото свети, но стартерът мълчи.
+silent	Нито щраква, нито върти като дам на стартер.
+silent	Натискам бутона и нищо не се случва.
+click	Key on, a fast ticking from under the bonnet and no cranking.
+click	The solenoid clacks but nothing rotates.
+click	All I get is a rapid clicking noise.
+click	One loud thunk when I try the starter.
+click	The relay chatters as soon as I turn the key.
+click	I hear a clunk each time I try to start. Has the motor failed?
+click	Why can it click but not spin?
+click	Fast tap tap tap while I'm holding start.
+click	It sounds like a machine gun when I crank it.
+click	There's a metallic knock on start, the engine never turns.
+click	Clack then silence every time I turn the key.
+click	I get repeated ticks instead of the usual whirring sound.
+click	Като дам на стартер прещраква бързо.
+click	Чува се само едно чукане и нищо повече.
+click	Цъка като картечница и не върти.
+click	Едно трак и моторът не се завърта.
+noCrank	Could a burnt fuse keep the motor from cranking?
+noCrank	What is the little blade marked START in the fuse box for?
+noCrank	Is a fusible link part of the starter circuit?
+noCrank	Can a blown protection device prevent starting?
+noCrank	What would an open link do to the crank request?
+noCrank	Would a broken strip inside the blade cause a no start?
+noCrank	Is the circuit to the crank relay protected?
+noCrank	Only one of the two test tabs on the start fuse has power.
+noCrank	Could a fuse stop power from reaching the starter?
+noCrank	What do F in and F out represent on this picture?
+noCrank	What if the starter protection has gone open circuit?
+noCrank	Does the big fuse protect the command or the feed?
+noCrank	Възможно ли е да не върти от бушон?
+noCrank	Каква е ролята на предпазителя в управлението?
+noCrank	Стопяемата връзка засяга ли стартера?
+noCrank	Има ли защита на релето за палене?
+control	Why does this starter have a thick cable and a thin one?
+control	Where does the start request come from?
+control	What is the purpose of terminal fifty?
+control	The main feed has power but the trigger wire has none.
+control	Why might the little pin have less voltage than the big stud?
+control	How does the ignition switch affect the solenoid?
+control	What is the difference between thirty and fifty?
+control	Which wire tells the starter to engage?
+control	How can the small connector stop it from cranking?
+control	Is S the trigger or does it power the whole motor?
+control	Does the thin lead energise the magnetic switch?
+control	What stops the command from getting there?
+control	Каква е разликата между 30 и 50?
+control	Защо няма напрежение на тънкия кабел?
+control	Откъде идва командата за палене?
+control	Малката клема управлява ли включвателя?
+battery	Does a good voltage tell me the battery can crank an engine?
+battery	Is my battery healthy just because it reads full?
+battery	Can the battery be weak even though the number looks great?
+battery	What does conductance have to do with starting?
+battery	It shows 12.8 with everything off. Does that rule out the battery?
+battery	What if a fully charged battery has no strength when cranking?
+battery	Can I tell cold cranking ability from the open circuit reading?
+battery	Is this an indication of charge or actual health?
+battery	My battery tester says poor performance but the voltage is fine.
+battery	Will a battery with normal volts always have enough amps?
+battery	Can a tired battery still hold decent voltage overnight?
+battery	Does it take a special tester to know how much starting power I have?
+battery	Добре зареден означава ли здрав акумулатор?
+battery	По волтажа в покой личи ли пусковият ток?
+battery	Показва 12,7 но има ли сила да запали?
+battery	Може ли да е заминала батерията при хубаво напрежение?
+load	The cable beeps end to end. Could it still be bad?
+load	My ohmmeter shows continuity, why is there trouble under load?
+load	Can a bad cable show zero loss if nothing is switched on?
+load	Can a corroded lug pass a continuity check?
+load	Why doesn't the meter reveal resistance without current?
+load	I have almost no current going through the cable. Is the zero useful?
+load	Does a beep prove the wire can carry enough amps?
+load	How does electrical load affect a voltage drop?
+load	Why do you need current flowing for that test?
+load	There is no drop at all, so the connection must be perfect, right?
+load	Everything reads zero when the circuit isn't working.
+load	Is a wire that passes an ohm test always good?
+load	Мултицетът пищи на веригата, значи кабелът е наред?
+load	Защо ми трябва товар за този тест?
+load	Ако няма ток как ще има пад?
+load	Може ли да има лоша връзка при нулев пад?
+section	Both tips are on positive terminals. Is that correct?
+section	Shouldn't the black probe always go to ground?
+section	What does it mean to measure between two pluses?
+section	How can two places on one wire be at different potentials?
+section	Why aren't you putting a probe on the battery negative this time?
+section	Why is the red lead on a negative post in the ground test?
+section	How can the meter work if both ends have the same polarity?
+section	Why are both probes touching the same cable?
+section	I thought black was always minus.
+section	What is the meter subtracting for A to P?
+section	Why are we on plus to plus?
+section	Does the COM lead have to be on the chassis?
+section	Защо черната сонда е на плюса?
+section	Как се мери между два еднакви полюса?
+section	И двете сонди са на един кабел, защо?
+section	На маса ли трябва да стои винаги минусът на уреда?
+charge	Should I replace the alternator if its voltage is low?
+charge	Could the drive belt cause weak charging?
+charge	My lights pulse at idle. Could it be a worn pulley?
+charge	Would you change the regulator or inspect the drive first?
+charge	The alternator isn't putting out enough, so should I buy one?
+charge	What can make the electrical output weak at the source?
+charge	Both the battery and the generator are low. Is it the regulator?
+charge	Should I have the alternator rebuilt based on those figures?
+charge	Could a loose belt explain the weak output?
+charge	Do I remove the generator now or is there more to consider?
+charge	Are the tensioner and pulley worth considering?
+charge	I heard squealing and the lamps faded while driving.
+charge	Да свалям ли вече алтернатора?
+charge	Възможно ли е да не зарежда от ремъка?
+charge	Ами ако проблемът е регулаторът или ролката?
+charge	Да купувам ли нов генератор заради ниския волтаж?
+paths	How do I tell whether the return path or the supply is losing voltage?
+paths	More volts on the generator than at the battery. Where did the difference go?
+paths	Why does it read higher at the alternator than at the posts?
+paths	How does the earth strap affect charging voltage at the battery?
+paths	How can we separate cable loss from a bad ground?
+paths	Why measure the two paths separately?
+paths	Can the positive wire account for the difference between the two readings?
+paths	Which side is causing the loss in this charging circuit?
+paths	What do the cable and ground readings add up to?
+paths	Good voltage on the alternator, bad at the battery. How come?
+paths	How can I narrow the problem down to supply or return?
+paths	What explains the gap between the output stud and battery reading?
+paths	Защо на генератора меря повече отколкото на акумулатора?
+paths	По плюс или по маса губя напрежение?
+paths	Как да отделя двата пада по кабелите?
+paths	Къде се губи разликата от алтернатора до полюсите?
+other	The car cranks normally but won't fire.
+other	I can smell fuel and it is not starting.
+other	What should I do now?
+other	I already answered that.
+other	Can we go back one step?
+other	What about yesterday?
+other	How do I check for a parasitic drain?
+other	Do I need new spark plugs?
+other	No warning light and no immobilizer.
+other	Is the engine running now?
+other	Is 14.2 V a good result?
+other	Which model is this?
+other	Is a hybrid supported here?
+other	The car cuts out after five minutes.
+other	How do I test injectors?
+other	The battery light is on but it runs fine.
+other	Where can I get the car fixed?
+other	I don't know if the lamps were on.
+other	What causes a fuel pump fuse to fail?
+other	How much will the repair cost?
+other	Как да проверя свещите?
+other	Колко гори колата?
+other	Моторът върти нормално, но не пали.
+other	Вече отговорих. Какво следва?
+other	Нямам имобилайзер.
+other	Нищо не разбирам.
+other	Това дизел ли е?
+other	Какво означава умно зареждане?

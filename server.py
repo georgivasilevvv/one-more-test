@@ -5,8 +5,12 @@ from urllib.parse import urlsplit
 from agent import simulate
 from memory import Fieldbook, ROOT
 BOOK=Fieldbook()
-STATIC={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),
+STATIC={'/field.js':('field.js','text/javascript; charset=utf-8'),'/forest.js':('forest.js','text/javascript; charset=utf-8'),'/teach.js':('teach.js','text/javascript; charset=utf-8'),'/work.js':('work.js','text/javascript; charset=utf-8'),'/v2.css':('v2.css','text/css; charset=utf-8'),'/v2':('index.html','text/html; charset=utf-8'),'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8'),
         '/app.js':('app.js','text/javascript; charset=utf-8'),'/bench.svg':('bench.svg','image/svg+xml')}
+STATIC['/crank.svg']=('crank.svg','image/svg+xml')
+for asset in ['ignition.js','language.js','starter.js','evidence.js','diagnose.js','handbook.js','coach.js','practice.js','chat.js','chat.css']:
+    STATIC['/'+asset]=(asset,'text/'+('css' if asset.endswith('css') else 'javascript')+'; charset=utf-8')
+STATIC['/v13']=STATIC['/v12']=STATIC['/v11']=STATIC['/v10']=STATIC['/v9']=STATIC['/v8']=STATIC['/v7']=STATIC['/v6']=STATIC['/v5']=STATIC['/v4']=STATIC['/v3']=STATIC['/']
 class Handler(BaseHTTPRequestHandler):
     server_version='OMT'
     sys_version=''
@@ -28,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
             fname,ctype=STATIC[path]
             return self.send((ROOT/'static'/fname).read_bytes(),ctype)
         if path=='/healthz':
-            return self.send({'app':'One More Test','ok':True})
+            return self.send({'app':'One More Test','ok':True,'version':13})
         if path=='/api/status':
             return self.send(BOOK.get()[1])
         self.send({'error':'not found'},code=404)

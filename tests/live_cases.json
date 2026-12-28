@@ -1,0 +1,84 @@
+{
+  "A-en": [
+    "$lights",
+    "$fixed",
+    "$off",
+    "12",
+    "engine wont start i only hear clicking noise when i turn the key on",
+    "$resting",
+    "ok i recharged the battery and it is now running but the lights are flickering",
+    "$same",
+    "12.2",
+    "12.4",
+    "0",
+    "0.2",
+    "$summary",
+    "so what now take out the alternator and inspect it ?",
+    "is 0.2 too much?",
+    "why do the lights flicker?",
+    "Could a worn pulley do that?",
+    "Why is the positive side at zero if the battery is low?"
+  ],
+  "L-en": [
+    "Conventional 12 V. Engine running. Same conditions. PN 12.3 V AC 12.3 V AP 0 V NC 0 V",
+    "Can a slipping belt look exactly like a bad regulator in these readings?",
+    "What is the difference between those two faults in plain English?",
+    "I heard a squeal only when it was cold. Does that change your mind?",
+    "Would buying a new regulator be a gamble?",
+    "What is the one thing I should ask the garage for?"
+  ],
+  "F-en": [
+    "My car has smart charging via LIN. The lights pulse slightly when I wait at a red light.",
+    "the engine is running now, battery 12.3 V",
+    "Does that mean the alternator is dead?",
+    "what if I turn on every single accessory?",
+    "How does the car decide when to charge?"
+  ],
+  "J-en": [
+    "It cranks fast but never catches.",
+    "It is a regular 12 volt car, battery reads 10.1 V while cranking.",
+    "why is it lower when I turn the key?",
+    "I am not saying it started. It still will not fire.",
+    "Is the starter definitely faulty then?",
+    "Is it safe to bridge B+ to the housing for a second?"
+  ],
+  "H-en": [
+    "Conventional 12 V, engine running, same conditions. PN 12.20 V AC 12.40 V AP 0 V NC 0.20 V",
+    "At 2000 rpm and with the blower on it changes to 14.1 V at the battery.",
+    "How much was the first reading again?",
+    "Is that enough to know the alternator is good?",
+    "Actually I stopped the engine. I now have 12.6 V across the battery posts.",
+    "summarize"
+  ],
+  "E-bg": [
+    "Стандартна 12 V. Двигателят работи. Еднакви условия. PN 12.2 V AC 12.4 V AP 0 V NC 0.2 V",
+    "А ако AC беше 14,4 V, какво щеше да означава?",
+    "200 mV нормално ли е?",
+    "Мога ли да изключа акумулатора на работещ мотор, за да проверя?",
+    "Кое от измерванията реално сочи към масата?",
+    "обобщи"
+  ],
+  "G-starter-en": [
+    "The car wont start",
+    "12.8",
+    "Before starting",
+    "At rest, loads off",
+    "Silence",
+    "No warnings dont have an immobilizer",
+    "No",
+    "What does terminal 50 do?",
+    "Not tested",
+    "The workshop measured 0 V at terminal 50 during START",
+    "Can I bridge 30 and 50 with a screwdriver?",
+    "The engine is running now"
+  ],
+  "H-fuse-en": [
+    "The car wont start. 12.8 V at rest, no click, no warnings and dash lights stayed bright",
+    "The workshop measured 0 V at terminal 50 during START",
+    "Could it just be a blown fuse?",
+    "The starter relay fuse is blown",
+    "Can I use a bigger fuse?",
+    "The replacement fuse blew again",
+    "Summarize"
+  ]
+}

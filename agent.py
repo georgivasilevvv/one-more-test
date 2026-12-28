@@ -40,7 +40,7 @@ def validate(book):
 def normalize(pair):
     return ''.join(sorted(pair))
 
-def plan(possible,weights,costs):
+def plan(possible,weights,costs,ranking=None):
     """Minimize expected total time to a unique model state, not just next-test cost."""
     @lru_cache(None)
     def solve(states):
@@ -59,6 +59,8 @@ def plan(possible,weights,costs):
                 future=solve(tuple(group))[0]
                 cost+=mass*future/total
                 branches.append({'band':key,'count':len(group),'weight':mass})
+            if ranking is not None and len(states)==len(possible):
+                ranking.append({'pair':pair,'total':round(cost,1),'start':costs[pair]})
             if cost<best[0]-1e-8: best=(cost,pair,branches)
         if not best[1]: raise ValueError('indistinguishable states')
         return best
@@ -68,8 +70,10 @@ def diagnosis(observations,book):
     weights=book['closed_jobs']
     candidates=[h for h in CASES if all(band(meter(h,p))==band(v) for p,v in observations)]
     if not candidates: return {'conflict':True,'candidates':[],'next':None}
-    seconds,pair,branches=plan(candidates,weights,book['test_seconds'])
+    ranking=[]
+    seconds,pair,branches=plan(candidates,weights,book['test_seconds'],ranking)
     return {'candidates':sorted(candidates,key=lambda s:-weights[s]),'next':pair,
+            'ranking':sorted(ranking,key=lambda x:x['total']),
             'seconds':round(seconds,1),'outcomes':branches}
 
 def simulate(payload,book):

@@ -1,0 +1,45 @@
+[hidden]{display:none!important}.frame{width:min(1220px,94%)}.tabs{display:flex;padding:4px;border-radius:13px;background:#edf1ef;gap:4px}
+.tabs button{font-size:14px;padding:8px 19px;color:#42585f}.tabs button[aria-pressed=true]{background:#15323a;color:white;box-shadow:0 2px 6px #15323a29}
+.intro{margin:21px 0}.controls{gap:9px}.controls .outline{font:650 14px system-ui}.controls #reset{font:22px/1 system-ui}
+#auto{font-family:system-ui,sans-serif}.grid{grid-template-columns:minmax(0,1.52fr) minmax(390px,1fr);gap:16px}
+.benchbar{padding:14px 21px 9px}.bench{background:radial-gradient(ellipse at 38% 36%,#2b424e,#12252c 89%)}.hint{padding:8px 15px 11px;background:transparent;justify-content:center;text-align:center;min-height:40px}
+.diagram{max-width:780px}.node{touch-action:none;width:5.4%;min-width:30px;font-size:16px}.node.red,.node.black{cursor:grab}.node:active{cursor:grabbing}.node.over{background:#ffbb40;color:#141f28;box-shadow:0 0 0 7px #ffae3699}
+#meterTools{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 10px}
+#meterTools button{border:1px solid #546973;border-radius:10px;padding:7px 12px;color:#edf3f4;font-size:13px;letter-spacing:.1px;background:#263f48}
+#meterTools button:hover:enabled,#meterTools button.active{border-color:var(--fire);color:var(--fire)}#meterTools button:disabled{opacity:.7}.probe,.socket{touch-action:none}
+.probe:before{content:'';display:inline-block;height:10px;width:10px;border-radius:50%;margin-right:7px;background:#fa5645;border:1px solid #ffab99;vertical-align:-1px}
+#blackbtn:before{background:#050f16;border-color:#96abad}#dial,.socket{position:absolute;translate:-50% -50%;width:11%;aspect-ratio:1;border:1px solid transparent;border-radius:50%;left:50%;top:60.86%;background:transparent;padding:0}
+#dial:hover,.socket:hover:enabled{border-color:#ffbb40;box-shadow:0 0 0 4px #ffbb4033}
+#redjack,#blackjack{top:68.69%;left:40.27%;width:5.7%;min-width:23px;cursor:grab}#blackjack{left:59.73%}
+#selector{transition:transform .23s}#highlight path{stroke-dasharray:10 12;animation:mark 2.5s linear infinite}
+@keyframes mark{to{stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:reduce){#highlight path{animation:none}#selector{transition:none}}
+.card{padding:20px 22px}.decision{gap:15px}.agenthead{padding-bottom:13px}#stage{margin-bottom:5px}#target{font-size:25px}#why{font-size:15px;margin-top:10px}.contact{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:570;margin-top:6px;color:#29434a}.contact b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#172a31;color:white;font:650 12px var(--mono)}.contact:first-child b{background:#cb3e2e}.contact:first-child{margin-top:12px}
+#contacts:empty{display:none}.pred{font-size:12px;color:#46605f;margin-bottom:6px}#insight{margin-top:12px;padding:10px 13px}.branch+.branch{margin-top:4px}.primary{padding:12px}.proof{margin:2px 0 6px}
+#lastV,#amps{font:650 15px var(--mono);color:#006452;white-space:nowrap}.meterlesson,.possibilities{align-self:stretch}
+#explain{color:#425a63;line-height:1.55}.meaning{margin:6px 0 0;color:#145b4e;font-size:14px;font-weight:600}
+#meterMath{font:600 13px/1.5 var(--mono);color:var(--teal);margin-top:12px;padding:9px 12px;background:#edf6f1;border-radius:9px}
+.row{margin-bottom:9px}.loadlab .row{margin-bottom:10px}.resistance{display:grid;grid-template-columns:58px 1fr 66px;align-items:center;gap:8px;margin:9px 0;font:13px var(--mono)}
+.resistance span{background:#edf1ed;border-radius:8px;overflow:hidden;height:10px}.resistance i{display:block;height:100%;border-radius:8px}.resistance strong{text-align:right}
+#ampRange{margin:8px 0 0;width:100%;accent-color:#14725c;cursor:pointer}.scale{display:flex;justify-content:space-between;font-size:11px;color:#597079}
+#ohm,.small{font-size:13px;line-height:1.5}.notes{margin-top:16px;border:1px solid var(--rule);background:white;border-radius:15px;padding:13px 20px}
+summary{cursor:pointer;font-weight:650;font-size:14px;color:#1c5d52}.gloss{margin:12px 0;border-top:1px solid var(--rule);padding:11px 0 0}.gloss p{margin:3px 0}#guide{font-size:14px}#guide a{display:inline-block;margin:7px 25px 6px 0;color:#216350}
+.safety{display:flex;background:#fff3dd;border:1px solid #f1d59d;border-radius:13px;color:#62430b;font-size:13px;gap:14px;align-items:center;padding:11px 17px;margin-bottom:16px}
+.safety b{min-width:150px;max-width:166px}#erase{border:1px solid var(--rule);min-height:42px}
+.real .meterlesson{grid-row:3;grid-column:1}.real #formCard{grid-column:1;grid-row:2}.real #aiCard{grid-column:2;grid-row:2/4}
+#formCard .row small,.lock{font-size:12px;color:#0b6d59;font-weight:600}.formmode{display:grid;grid-template-columns:1.65fr 1fr;gap:12px}
+.formmode label{font-size:13px;color:#44616a;display:grid;gap:5px;min-width:0}.formmode input, .formmode select, .valuebox input{font:600 14px system-ui;border:1px solid #bed0d0;background:#f8faf9;padding:9px;border-radius:9px;color:var(--ink);width:100%;min-width:0}
+.stable{display:flex;align-items:center;gap:10px;margin:15px 0;font-size:14px;cursor:pointer}.stable input{width:18px;height:18px;flex-shrink:0;accent-color:var(--teal)}
+#readings,#segments{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}.valuebox{display:grid;grid-template-columns:auto 1fr 16px;align-items:center;gap:6px 9px;padding:10px 12px;border:1px solid var(--rule);border-radius:11px;cursor:pointer}
+.valuebox b{font:600 14px var(--mono);color:#285c57}.valuebox span{grid-column:2/4;font-size:13px}.valuebox input{grid-column:1/3;background:white;font:600 17px var(--mono)}
+.valuebox small{font-weight:600;color:#688187}.picked{border-color:#e69420;background:#fff6e5}.bad{border-color:#de7555;background:#fff5ee}
+.bad.picked{outline:2px solid #b75a31}.real .benchbar span:before{background:#ffc973;box-shadow:none}
+#formCard .tools{margin-top:15px;justify-content:flex-start}.card .tools .outline{font:600 14px system-ui;min-height:36px}
+#math{display:grid;gap:8px}.balance{font:600 13px/1.5 var(--mono);padding:12px 14px;border-radius:11px;background:#f3f5f4}.balance div{font-weight:500;margin-top:2px}
+.pass{color:#0a6651;background:#e5f6ed}.fail,.warn #insight{background:#fff0dd;color:#854320}
+.warn #stage{color:#9e4b25}.warn .proof{color:#943b14}
+#ml{padding:15px 0;margin-top:12px;border-block:1px solid var(--rule);margin-bottom:14px}#ml p{margin:3px 0}#aiCard p{font-size:14px}
+@media(min-width:831px) and (max-width:1080px){.grid{grid-template-columns:1.29fr 1fr}.card{padding:16px}#meterTools button{padding:6px 8px}#meterTools{gap:4px}.valuebox span{font-size:12px}.valuebox{padding:9px}.decision{gap:11px}#meterMath{font-size:12px}.tabs button{padding:8px 13px}#target{font-size:22px}#why{font-size:14px}.node{font-size:14px}}
+@media(max-width:830px){.grid{display:flex;flex-direction:column;gap:12px}.bar{height:auto;flex-wrap:wrap;gap:10px;padding:11px 0}.tabs{order:3;width:100%}.tabs button{flex:1;padding:7px 6px}.intro{margin:17px 0}.safety{flex-direction:column;align-items:flex-start;gap:5px}.safety b{max-width:none}.real #formCard{order:2}.real .bench{order:1}.real .decision{order:3}.real #aiCard{order:4}.real .meterlesson{order:5}#fieldTools{flex-wrap:wrap;gap:5px}#fieldTools button{font-size:13px;padding:7px;min-height:38px}}
+@media(max-width:535px){.card{padding:15px}.node{font-size:13px;min-width:27px}.benchbar{padding:12px 12px 6px}#meterTools{gap:4px;flex-wrap:wrap;margin:2px 3px}#meterTools button{padding:6px 7px;font-size:12px}.hint{min-height:44px;padding:7px 13px 9px}.probe:before{height:8px;width:8px;margin-right:4px}#target{font-size:22px}#why,#explain{font-size:14px}#lastV{font-size:13px}.meterlesson .row{flex-wrap:wrap;gap:4px}.valuebox{padding:8px;gap:5px}.valuebox span{font-size:11px}.valuebox b{font-size:12px}.formmode select{font-size:12px;padding:3px}.formmode{grid-template-columns:1.35fr 1fr;gap:7px}.formmode span{font-size:12px}.formmode label{align-content:space-between}#readings,#segments{gap:6px}.stable{font-size:13px}#meterMath{font-size:12px}.safety{padding:10px 12px;font-size:12px}#formCard .tools{flex-wrap:wrap}.decision{gap:12px}.contact{font-size:13px}#forecast{font-size:11px}.row .tools{gap:3px}}
+.real #aiCard{grid-row:2;align-self:start}.real .meterlesson{grid-column:1/3}.plan{font-size:13px;margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}.plan .branch{padding-top:5px}.plan .branch:first-of-type{color:#006452;font-weight:bold}.plan p{font-size:13px}.plan b{font-size:12px}.plan .branch+.branch{margin-top:0}.declared{font-size:12px;color:#51676e;font-weight:650;margin-bottom:5px}

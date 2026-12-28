@@ -1,0 +1,515 @@
+{
+  "rank": 6,
+  "learning_rate": 0.025,
+  "epochs": 310,
+  "validation": {
+    "correct": 29,
+    "count": 33,
+    "accuracy": 0.8788,
+    "loss": 0.52213
+  },
+  "margin": 4.0,
+  "train": {
+    "correct": 172,
+    "count": 172,
+    "accuracy": 1.0,
+    "loss": 0.00018
+  },
+  "parameter_count": 15420,
+  "adapter_sha256": "ea10faacf702c656404acf9de69fe99bed607c8e1ddcf11fe966308d4d68b181",
+  "base_test": {
+    "correct": 20,
+    "count": 66,
+    "accuracy": 0.303,
+    "loss": 5.49452
+  },
+  "adapted_test": {
+    "correct": 49,
+    "count": 66,
+    "accuracy": 0.7424,
+    "loss": 1.68118
+  },
+  "offered": 35,
+  "correct_offers": 30,
+  "in_scope": 54,
+  "test_cases": [
+    {
+      "text": "All the gauges wake up but the key gets absolutely no response.",
+      "expected": "silent",
+      "base": "paths",
+      "adapted": "silent",
+      "offered": null
+    },
+    {
+      "text": "The headlights stay bright and the engine doesn't even try.",
+      "expected": "silent",
+      "base": "paths",
+      "adapted": "silent",
+      "offered": null
+    },
+    {
+      "text": "The whole thing is stone silent when I push the start button.",
+      "expected": "silent",
+      "base": "silent",
+      "adapted": "silent",
+      "offered": "silent"
+    },
+    {
+      "text": "I turn the key as far as it goes. Not a peep out of the car.",
+      "expected": "silent",
+      "base": "battery",
+      "adapted": "silent",
+      "offered": "silent"
+    },
+    {
+      "text": "На контакт всичко свети, а после пълна тишина.",
+      "expected": "silent",
+      "base": "noCrank",
+      "adapted": "load",
+      "offered": null
+    },
+    {
+      "text": "Въртя ключа и никаква реакция от колата.",
+      "expected": "silent",
+      "base": "charge",
+      "adapted": "silent",
+      "offered": null
+    },
+    {
+      "text": "There's a very quick rat-tat-tat from under the hood instead of it turning.",
+      "expected": "click",
+      "base": "charge",
+      "adapted": "click",
+      "offered": "click"
+    },
+    {
+      "text": "The first turn of the key produces just one metallic clunk.",
+      "expected": "click",
+      "base": "noCrank",
+      "adapted": "click",
+      "offered": null
+    },
+    {
+      "text": "Starter ticks over and over without spinning the flywheel.",
+      "expected": "click",
+      "base": "battery",
+      "adapted": "silent",
+      "offered": null
+    },
+    {
+      "text": "One hard knock and then nothing. Is the motor itself gone?",
+      "expected": "click",
+      "base": "paths",
+      "adapted": "click",
+      "offered": null
+    },
+    {
+      "text": "Само едно туп отдолу и не завърта.",
+      "expected": "click",
+      "base": "charge",
+      "adapted": "click",
+      "offered": "click"
+    },
+    {
+      "text": "Трака бързо като дам на ключ и няма палене.",
+      "expected": "click",
+      "base": "charge",
+      "adapted": "silent",
+      "offered": "silent"
+    },
+    {
+      "text": "Can an open starter fuse stop the car from turning over?",
+      "expected": "noCrank",
+      "base": "noCrank",
+      "adapted": "noCrank",
+      "offered": "noCrank"
+    },
+    {
+      "text": "The blade under the START cover has a gap in its metal strip.",
+      "expected": "noCrank",
+      "base": "noCrank",
+      "adapted": "noCrank",
+      "offered": null
+    },
+    {
+      "text": "Could the circuit protection be the reason it is dead on the key?",
+      "expected": "noCrank",
+      "base": "paths",
+      "adapted": "load",
+      "offered": null
+    },
+    {
+      "text": "Is a fusible link a possible reason for a silent engine?",
+      "expected": "noCrank",
+      "base": "silent",
+      "adapted": "noCrank",
+      "offered": "noCrank"
+    },
+    {
+      "text": "Може ли да е прекъснала пластината на бушона за старт?",
+      "expected": "noCrank",
+      "base": "charge",
+      "adapted": "noCrank",
+      "offered": "noCrank"
+    },
+    {
+      "text": "Какво пази този предпазител преди релето?",
+      "expected": "noCrank",
+      "base": "noCrank",
+      "adapted": "noCrank",
+      "offered": "noCrank"
+    },
+    {
+      "text": "What exactly is the skinny wire bolted to the starter for?",
+      "expected": "control",
+      "base": "charge",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "There is power at the big post. Who tells it when to spin?",
+      "expected": "control",
+      "base": "load",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "What runs down the little wire when I twist the key?",
+      "expected": "control",
+      "base": "noCrank",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "If the motor already has battery power then why is there an S pin?",
+      "expected": "control",
+      "base": "battery",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "Кой подава сигнал на малката обувка на стартера?",
+      "expected": "control",
+      "base": "control",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "Защо му е втори проводник щом вече има дебел плюс?",
+      "expected": "control",
+      "base": "control",
+      "adapted": "control",
+      "offered": null
+    },
+    {
+      "text": "Is a perfectly normal open circuit reading proof it can deliver enough amps?",
+      "expected": "battery",
+      "base": "load",
+      "adapted": "load",
+      "offered": "load"
+    },
+    {
+      "text": "Does showing full automatically mean my battery will cope with winter starts?",
+      "expected": "battery",
+      "base": "battery",
+      "adapted": "battery",
+      "offered": "battery"
+    },
+    {
+      "text": "How can a worn out battery give such a healthy looking number?",
+      "expected": "battery",
+      "base": "battery",
+      "adapted": "battery",
+      "offered": "battery"
+    },
+    {
+      "text": "If the meter reads 12.8 at rest can we cross the battery off the list?",
+      "expected": "battery",
+      "base": "battery",
+      "adapted": "section",
+      "offered": null
+    },
+    {
+      "text": "Мога ли само по напрежението да преценя силата на акумулатора?",
+      "expected": "battery",
+      "base": "battery",
+      "adapted": "battery",
+      "offered": "battery"
+    },
+    {
+      "text": "Как ще е слаба батерията като уж е заредена догоре?",
+      "expected": "battery",
+      "base": "battery",
+      "adapted": "battery",
+      "offered": "battery"
+    },
+    {
+      "text": "It rings out on the buzzer. Does that clear the cable?",
+      "expected": "load",
+      "base": "control",
+      "adapted": "noCrank",
+      "offered": null
+    },
+    {
+      "text": "The meter says zero ohms on my lead. How can it still cause problems?",
+      "expected": "load",
+      "base": "noCrank",
+      "adapted": "load",
+      "offered": "load"
+    },
+    {
+      "text": "The earth strap shows nothing across it with all the equipment off. Is that conclusive?",
+      "expected": "load",
+      "base": "control",
+      "adapted": "load",
+      "offered": "load"
+    },
+    {
+      "text": "Will corrosion hide if hardly any amps are moving?",
+      "expected": "load",
+      "base": "battery",
+      "adapted": "load",
+      "offered": "load"
+    },
+    {
+      "text": "Уредът дава верига. Възможно ли е кабелът да прави проблем?",
+      "expected": "load",
+      "base": "control",
+      "adapted": "load",
+      "offered": "load"
+    },
+    {
+      "text": "Меря нула по проводника при изключени фарове. Това гаранция ли е?",
+      "expected": "load",
+      "base": "noCrank",
+      "adapted": "noCrank",
+      "offered": null
+    },
+    {
+      "text": "I put both probes on live studs as shown. What's the point of that?",
+      "expected": "section",
+      "base": "load",
+      "adapted": "noCrank",
+      "offered": null
+    },
+    {
+      "text": "Is the COM jack meant to be at the positive end too?",
+      "expected": "section",
+      "base": "control",
+      "adapted": "section",
+      "offered": "section"
+    },
+    {
+      "text": "I thought the dark lead always went to the bodywork. Can you explain?",
+      "expected": "section",
+      "base": "charge",
+      "adapted": "control",
+      "offered": null
+    },
+    {
+      "text": "Why have we put one tip at each end of a single wire?",
+      "expected": "section",
+      "base": "control",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "Мислех че минусът на уреда се опира винаги до купето.",
+      "expected": "section",
+      "base": "charge",
+      "adapted": "section",
+      "offered": "section"
+    },
+    {
+      "text": "Какъв е смисълът да меря от плюс до плюс?",
+      "expected": "section",
+      "base": "control",
+      "adapted": "section",
+      "offered": null
+    },
+    {
+      "text": "Low at the generator itself. Do I order a replacement now?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": "charge"
+    },
+    {
+      "text": "Could something slipping on the pulley make the headlights go dim?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": "charge"
+    },
+    {
+      "text": "If the regulator is all right could it be the belt drive instead?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": "charge"
+    },
+    {
+      "text": "The shop wants to sell me an alternator based on one number. Is that enough?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": "charge"
+    },
+    {
+      "text": "Защо да не сменя директно генератора при толкова слаб заряд?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": "charge"
+    },
+    {
+      "text": "Ако ремъкът се хлъзга ще свети ли слабо?",
+      "expected": "charge",
+      "base": "charge",
+      "adapted": "charge",
+      "offered": null
+    },
+    {
+      "text": "There's a big gap from B+ to what reaches the battery. How do I split it up?",
+      "expected": "paths",
+      "base": "noCrank",
+      "adapted": "control",
+      "offered": null
+    },
+    {
+      "text": "Where could I be losing power on the way from generator to battery posts?",
+      "expected": "paths",
+      "base": "paths",
+      "adapted": "paths",
+      "offered": null
+    },
+    {
+      "text": "If the ground is poor, can the alternator look fine but the battery see less?",
+      "expected": "paths",
+      "base": "charge",
+      "adapted": "paths",
+      "offered": null
+    },
+    {
+      "text": "Why are the outgoing and return losses measured individually?",
+      "expected": "paths",
+      "base": "control",
+      "adapted": "load",
+      "offered": null
+    },
+    {
+      "text": "На акумулатора е по-малко от изхода на генератора. Къде остава разликата?",
+      "expected": "paths",
+      "base": "battery",
+      "adapted": "paths",
+      "offered": "paths"
+    },
+    {
+      "text": "Как се разбира по кой от двата кабела се губят волтовете?",
+      "expected": "paths",
+      "base": "paths",
+      "adapted": "paths",
+      "offered": "paths"
+    },
+    {
+      "text": "Is it safe to jump this car with leads?",
+      "expected": "other",
+      "base": "battery",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "The engine spins over at a perfectly normal speed but it never fires.",
+      "expected": "other",
+      "base": "paths",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "What spark plugs would you recommend?",
+      "expected": "other",
+      "base": "charge",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "That was yesterday, can we restart?",
+      "expected": "other",
+      "base": "control",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "Can I upload a photo of the harness?",
+      "expected": "other",
+      "base": "noCrank",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "The fuel pump makes a clicking sound.",
+      "expected": "other",
+      "base": "charge",
+      "adapted": "click",
+      "offered": null
+    },
+    {
+      "text": "I need a fuse for my cigarette lighter.",
+      "expected": "other",
+      "base": "noCrank",
+      "adapted": "noCrank",
+      "offered": "noCrank"
+    },
+    {
+      "text": "Does this work with a truck running on 24 volts?",
+      "expected": "other",
+      "base": "charge",
+      "adapted": "control",
+      "offered": "control"
+    },
+    {
+      "text": "No warnings dont have an immobilizer",
+      "expected": "other",
+      "base": "noCrank",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "Мога ли да сменя езика на разговора?",
+      "expected": "other",
+      "base": "other",
+      "adapted": "other",
+      "offered": null
+    },
+    {
+      "text": "Върти бързо, но няма искра на свещите.",
+      "expected": "other",
+      "base": "paths",
+      "adapted": "silent",
+      "offered": null
+    },
+    {
+      "text": "Каква крушка ми трябва за предния фар?",
+      "expected": "other",
+      "base": "charge",
+      "adapted": "other",
+      "offered": null
+    }
+  ],
+  "training_reader_check": {
+    "base_test": {
+      "correct": 21,
+      "count": 66,
+      "accuracy": 0.3182,
+      "loss": 5.49972
+    },
+    "adapted_test": {
+      "correct": 49,
+      "count": 66,
+      "accuracy": 0.7424,
+      "loss": 1.7079
+    },
+    "offered": 35,
+    "correct_offers": 30
+  }
+}

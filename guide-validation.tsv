@@ -1,0 +1,33 @@
+silent	Fully lit cluster and not a peep when I hit the button.
+silent	I get no response whatsoever from the starter motor.
+silent	На старт цари пълна тишина.
+click	A single sharp clack is all that happens on start.
+click	It rattles very rapidly when the key is held over.
+click	Само трака и не завърта.
+noCrank	Does the starter relay get power through a fuse?
+noCrank	What is this blade with a little metal strip in the middle?
+noCrank	Да не е изгорял предпазителят на паленето?
+control	Why won't the big battery cable by itself turn the motor?
+control	The skinny wire next to the stud has no juice.
+control	По кой кабел идва сигналът от ключа?
+battery	Does an excellent resting measurement also guarantee enough cranking amps?
+battery	Can a worn battery appear to be fully charged?
+battery	Стигат ли 12,8 волта за да кажа че е здрава?
+load	There is no current demand, so how meaningful is a loss of zero?
+load	I buzzed the two ends of the wire and it passed. Can it still fail?
+load	Защо без консуматор уредът показва нула върху кабела?
+section	Should I move the COM lead from plus back to ground?
+section	Why have you asked for red and black on two live points?
+section	Защо сондите са от една и съща страна на веригата?
+charge	Should we rule out drive slip before ordering a generator?
+charge	Is that low output enough to justify buying a new alternator?
+charge	Да сменя ли направо регулатора или може да приплъзва ремъкът?
+paths	I have more at B+ than I get on the battery. Which cable is at fault?
+paths	Where has the voltage gone between the generator and the battery?
+paths	Откъде разбирам дали губя на плюса или по минуса?
+other	The car cranks as usual but it won't catch.
+other	I need a replacement headlight bulb.
+other	Where is the door lock relay?
+other	Откъде да купя мултицет?
+other	Нямам предупредителни лампи.
+other	Is the AC compressor engaged?
